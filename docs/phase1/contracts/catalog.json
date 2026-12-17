@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "rest": [
+    {
+      "method": "GET",
+      "path": "/healthz",
+      "auth": "public",
+      "input": "-",
+      "output": "200 status,mode",
+      "phase": 1
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/otp",
+      "auth": "public",
+      "input": "phone_e164,proof_jwk,purpose",
+      "output": "202 challenge_id,expires_at,retry_after",
+      "phase": 2
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/verify",
+      "auth": "proof",
+      "input": "challenge_id,phone_e164,code,device_label_box?",
+      "output": "200 session or one-use step_up_token or 202 approval_id",
+      "phase": 2
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/approval/redeem",
+      "auth": "proof",
+      "input": "approval_id",
+      "output": "200 session or 202 pending",
+      "phase": 4
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/refresh",
+      "auth": "proof",
+      "input": "refresh credential",
+      "output": "200 rotated session",
+      "phase": 2
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/logout",
+      "auth": "session",
+      "input": "-",
+      "output": "204",
+      "phase": 2
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/socket-ticket",
+      "auth": "session",
+      "input": "-",
+      "output": "201 ticket,expires_at",
+      "phase": 3
+    },
+    {
+      "method": "GET",
+      "path": "/v1/me",
+      "auth": "session",
+      "input": "-",
+      "output": "200 id,profile,privacy",
+      "phase": 2
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/me",
+      "auth": "session",
+      "input": "display_name?,about?,privacy?",
+      "output": "200 profile,privacy",
+      "phase": 2
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/me",
+      "auth": "step-up",
+      "input": "deletion_confirmation",
+      "output": "202 job_id,due_at",
+      "phase": 2
+    },
+    {
+      "method": "GET",
+      "path": "/v1/me/devices",
+      "auth": "session",
+      "input": "-",
+      "output": "200 devices,roster_version",
+      "phase": 2
+    },
+    {
+      "method": "POST",
+      "path": "/v1/me/devices/{id}/approve",
+      "auth": "step-up",
+      "input": "approval_box,roster_version",
+      "output": "200 roster_version",
+      "phase": 4
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/me/devices/{id}",
+      "auth": "step-up",
+      "input": "-",
+      "output": "204",
+      "phase": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/me/push",
+      "auth": "session",
+      "input": "fcm_token",
+      "output": "204",
+      "phase": 8
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/me/push",
+      "auth": "session",
+      "input": "-",
+      "output": "204",
+      "phase": 8
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/me/consents/{scope}",
+      "auth": "session",
+      "input": "notice_version,granted",
+      "output": "204",
+      "phase": 3
+    },
+    {
+      "method": "POST",
+      "path": "/v1/contacts/lookup",
+      "auth": "session",
+      "input": "phone_e164",
+      "output": "200 match or null",
+      "phase": 3
+    },
+    {
+      "method": "GET",
+      "path": "/v1/peers/{id}",
+      "auth": "session",
+      "input": "-",
+      "output": "200 id,display_name,about,privacy_filtered_devices,roster_version",
+      "phase": 3
+    },
+    {
+      "method": "GET",
+      "path": "/v1/me/blocks",
+      "auth": "session",
+      "input": "-",
+      "output": "200 peer_ids",
+      "phase": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/me/blocks/{id}",
+      "auth": "session",
+      "input": "-",
+      "output": "204",
+      "phase": 3
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/me/blocks/{id}",
+      "auth": "session",
+      "input": "-",
+      "output": "204",
+      "phase": 3
+    },
+    {
+      "method": "POST",
+      "path": "/v1/reports",
+      "auth": "session",
+      "input": "peer_id,reason",
+      "output": "202 report_id",
+      "phase": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/keys/self",
+      "auth": "session",
+      "input": "registration_id,identity_public,suite,signed,pq_last_resort?,one_time[],pq_one_time[]",
+      "output": "200 pool_counts",
+      "phase": 4
+    },
+    {
+      "method": "GET",
+      "path": "/v1/keys/self/counts",
+      "auth": "session",
+      "input": "-",
+      "output": "200 pool_counts",
+      "phase": 4
+    },
+    {
+      "method": "POST",
+      "path": "/v1/keys/claim",
+      "auth": "session",
+      "input": "peer_id,target_device,roster_version",
+      "output": "200 identity,registration_id,suite,signed,one_time?,pq_key?",
+      "phase": 4
+    },
+    {
+      "method": "POST",
+      "path": "/v1/envelopes",
+      "auth": "session",
+      "input": "send payload",
+      "output": "201 seq,duplicate or 200 retry",
+      "phase": 3
+    },
+    {
+      "method": "GET",
+      "path": "/v1/inbox",
+      "auth": "session",
+      "input": "after?,limit? in query",
+      "output": "200 items,next_after,more",
+      "phase": 3
+    },
+    {
+      "method": "POST",
+      "path": "/v1/inbox/ack",
+      "auth": "session",
+      "input": "seq",
+      "output": "204",
+      "phase": 3
+    },
+    {
+      "method": "POST",
+      "path": "/v1/blobs",
+      "auth": "session",
+      "input": "size_bytes,digest,target_devices[],ttl_s",
+      "output": "201 id,expires_at",
+      "phase": 5
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/blobs/{id}",
+      "auth": "session",
+      "input": "application/octet-stream encrypted bytes",
+      "output": "204",
+      "phase": 5
+    },
+    {
+      "method": "GET",
+      "path": "/v1/blobs/{id}",
+      "auth": "session",
+      "input": "-",
+      "output": "200 application/octet-stream",
+      "phase": 5
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/blobs/{id}",
+      "auth": "session",
+      "input": "-",
+      "output": "204",
+      "phase": 5
+    },
+    {
+      "method": "POST",
+      "path": "/v1/calls/ice",
+      "auth": "session",
+      "input": "call_id",
+      "output": "200 ice_servers,expires_at",
+      "phase": 6
+    },
+    {
+      "method": "GET",
+      "path": "/v1/calls/{id}",
+      "auth": "session",
+      "input": "-",
+      "output": "200 call_id,state,version,expires_at",
+      "phase": 6
+    },
+    {
+      "method": "POST",
+      "path": "/v1/ai/messages",
+      "auth": "opt-in",
+      "input": "text,notice_version",
+      "output": "200 reply",
+      "phase": 7
+    }
+  ],
+  "socket": [
+    {
+      "event": "connect",
+      "direction": "C→S",
+      "payload": "auth.ticket",
+      "result": "accept or connect_error",
+      "phase": 3
+    },
+    {
+      "event": "message.send",
+      "direction": "C→S",
+      "payload": "client_id,target_device,roster_version,ttl_s,body",
+      "result": "seq,duplicate",
+      "phase": 3
+    },
+    {
+      "event": "message.new",
+      "direction": "S→C",
+      "payload": "seq,sender_device,client_id,body,expires_at",
+      "result": "persist then inbox.ack",
+      "phase": 3
+    },
+    {
+      "event": "inbox.sync",
+      "direction": "C→S",
+      "payload": "after,limit",
+      "result": "items,next_after,more",
+      "phase": 3
+    },
+    {
+      "event": "inbox.ack",
+      "direction": "C→S",
+      "payload": "seq",
+      "result": "ok",
+      "phase": 3
+    },
+    {
+      "event": "typing.set",
+      "direction": "C→S",
+      "payload": "peer_id,active",
+      "result": "ok",
+      "phase": 3
+    },
+    {
+      "event": "typing.changed",
+      "direction": "S→C",
+      "payload": "peer_id,active,expires_at",
+      "result": "auto-clear",
+      "phase": 3
+    },
+    {
+      "event": "presence.watch",
+      "direction": "C→S",
+      "payload": "peer_ids[]",
+      "result": "ok",
+      "phase": 3
+    },
+    {
+      "event": "presence.changed",
+      "direction": "S→C",
+      "payload": "peer_id,online,expires_at",
+      "result": "auto-clear",
+      "phase": 3
+    },
+    {
+      "event": "session.revoked",
+      "direction": "S→C",
+      "payload": "reason_code",
+      "result": "clear auth and close",
+      "phase": 3
+    },
+    {
+      "event": "keys.low",
+      "direction": "S→C",
+      "payload": "kind,remaining",
+      "result": "replenish",
+      "phase": 4
+    },
+    {
+      "event": "roster.changed",
+      "direction": "S→C",
+      "payload": "account_id,roster_version",
+      "result": "invalidate roster and verify",
+      "phase": 4
+    },
+    {
+      "event": "call.invite",
+      "direction": "C→S",
+      "payload": "call_id,target_device,box",
+      "result": "state,version",
+      "phase": 6
+    },
+    {
+      "event": "call.ring",
+      "direction": "S→C",
+      "payload": "call_id,caller_device,box,version,expires_at",
+      "result": "verify before ringing",
+      "phase": 6
+    },
+    {
+      "event": "call.action",
+      "direction": "C→S",
+      "payload": "call_id,action,version",
+      "result": "state,version",
+      "phase": 6
+    },
+    {
+      "event": "call.state",
+      "direction": "S→C",
+      "payload": "call_id,state,version",
+      "result": "ignore older versions",
+      "phase": 6
+    },
+    {
+      "event": "call.signal",
+      "direction": "C→S",
+      "payload": "call_id,version,kind,signal_id,box",
+      "result": "ok",
+      "phase": 6
+    },
+    {
+      "event": "call.signal",
+      "direction": "S→C",
+      "payload": "call_id,version,kind,signal_id,box,sender_device",
+      "result": "verify and deduplicate",
+      "phase": 6
+    },
+    {
+      "event": "disconnect",
+      "direction": "both",
+      "payload": "transport reason",
+      "result": "expire presence lease",
+      "phase": 3
+    }
+  ]
+}

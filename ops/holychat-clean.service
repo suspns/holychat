@@ -1,0 +1,19 @@
+[Unit]
+Description=HolyChat lab cleanup
+After=network.target
+
+[Service]
+User=holychat
+Group=holychat
+WorkingDirectory=/opt/holychat
+EnvironmentFile=/etc/holychat/lab.env
+Type=oneshot
+ExecStart=/opt/holychat/.venv/bin/python -m holychat clean
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/holychat
+LimitCORE=0
+

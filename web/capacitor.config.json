@@ -1,0 +1,8 @@
+{
+  "appId":"in.holychat.pilot",
+  "appName":"HolyChat",
+  "webDir":"dist",
+  "server":{"hostname":"localhost","androidScheme":"http","cleartext":true},
+  "android":{"allowMixedContent":false},
+  "plugins":{"PushNotifications":{"presentationOptions":[]}}
+}

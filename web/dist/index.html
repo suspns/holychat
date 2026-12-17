@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#053f40" />
+    <title>HolyChat</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <section class="intro">
+        <img src="/mark.svg" alt="" width="64" />
+        <h1>HolyChat</h1>
+        <p id="loading">Opening your local vault…</p>
+      </section>
+    </main>
+    <dialog id="sheet"></dialog>
+    <dialog id="live">
+      <div id="callInfo"></div>
+      <div class="stage">
+        <video autoplay playsinline id="remote"></video
+        ><video autoplay playsinline muted id="self"></video>
+      </div>
+      <div class="bar" id="controls"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
